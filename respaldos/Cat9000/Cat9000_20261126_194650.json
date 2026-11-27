@@ -1,0 +1,925 @@
+{
+  "Cisco-IOS-XE-native:native": {
+    "Cisco-IOS-XE-diagnostics:diagnostic": {
+      "bootup": {
+        "level": "minimal"
+      }
+    },
+    "aaa": {
+      "Cisco-IOS-XE-aaa:authentication": {
+        "login": [
+          {
+            "a1": {
+              "group": "labtac"
+            },
+            "a2": {
+              "local": [
+                null
+              ]
+            },
+            "name": "default"
+          },
+          {
+            "a1": {
+              "group": "labtac"
+            },
+            "a2": {
+              "local": [
+                null
+              ]
+            },
+            "name": "netconf-authn"
+          }
+        ]
+      },
+      "Cisco-IOS-XE-aaa:authorization": {
+        "commands": [
+          {
+            "a1": {
+              "group": "labtac"
+            },
+            "a2": {
+              "local": [
+                null
+              ]
+            },
+            "a3": {
+              "if-authenticated": [
+                null
+              ]
+            },
+            "group": "labtac",
+            "if-authenticated": [
+              null
+            ],
+            "level": 1,
+            "list-name": "default"
+          },
+          {
+            "a1": {
+              "group": "labtac"
+            },
+            "a2": {
+              "local": [
+                null
+              ]
+            },
+            "a3": {
+              "if-authenticated": [
+                null
+              ]
+            },
+            "group": "labtac",
+            "if-authenticated": [
+              null
+            ],
+            "level": 15,
+            "list-name": "default"
+          }
+        ],
+        "exec": [
+          {
+            "a1": {
+              "group": "labtac"
+            },
+            "a2": {
+              "local": [
+                null
+              ]
+            },
+            "a3": {
+              "if-authenticated": [
+                null
+              ]
+            },
+            "name": "default"
+          },
+          {
+            "a1": {
+              "group": "labtac"
+            },
+            "a2": {
+              "local": [
+                null
+              ]
+            },
+            "name": "netconf-authz"
+          }
+        ]
+      },
+      "Cisco-IOS-XE-aaa:group": {
+        "server": {
+          "tacacsplus": [
+            {
+              "ip": {
+                "tacacs": {
+                  "source-interface": {
+                    "GigabitEthernet": "0/0"
+                  }
+                },
+                "vrf": {
+                  "forwarding": "Mgmt-vrf"
+                }
+              },
+              "name": "labtac",
+              "server": {
+                "name": [
+                  {
+                    "name": "sandboxtacacs"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "Cisco-IOS-XE-aaa:new-model": [
+        null
+      ],
+      "Cisco-IOS-XE-aaa:session-id": "common"
+    },
+    "archive": {
+      "log": {
+        "config": {
+          "hidekeys": [
+            null
+          ]
+        }
+      }
+    },
+    "control-plane": {
+      "Cisco-IOS-XE-policy:service-policy": {
+        "input": "system-cpp-policy"
+      }
+    },
+    "crypto": {
+      "Cisco-IOS-XE-crypto:engine": {
+        "compliance": {
+          "shield": {
+            "disable": [
+              null
+            ]
+          }
+        }
+      },
+      "Cisco-IOS-XE-crypto:ipsec": {
+        "profile": [
+          {
+            "name": "MY-IPSEC-PROFILE"
+          }
+        ],
+        "transform-set": [
+          {
+            "esp": "esp-aes",
+            "esp-hmac": "esp-sha512-hmac",
+            "key-bit": "256",
+            "mode": {
+              "tunnel": [
+                null
+              ],
+              "tunnel-choice": [
+                null
+              ]
+            },
+            "tag": "MY-TRF-SET"
+          }
+        ]
+      },
+      "Cisco-IOS-XE-crypto:isakmp": {
+        "key": {
+          "key-address-host": [
+            {
+              "address": {
+                "address-v4": [
+                  {
+                    "address": "172.16.23.3"
+                  }
+                ]
+              },
+              "key": "cisco123"
+            }
+          ]
+        },
+        "policy": [
+          {
+            "authentication": "pre-share",
+            "encryption": {
+              "aes": {
+                "key": "256"
+              },
+              "aes-choice": {
+                "key-type": "256"
+              }
+            },
+            "group": "14",
+            "hash": "sha512",
+            "lifetime": 7200,
+            "number": 1
+          }
+        ],
+        "profile": [
+          {
+            "name": "MY-ISAKMP-1"
+          },
+          {
+            "match": {
+              "identity": {
+                "address": [
+                  {
+                    "ip": "172.16.24.4",
+                    "mask": "255.255.255.255"
+                  }
+                ]
+              }
+            },
+            "name": "MY-ISAKMP-PROFILE"
+          },
+          {
+            "name": "MYIKE-1"
+          }
+        ]
+      },
+      "Cisco-IOS-XE-crypto:pki": {
+        "trustpoint": [
+          {
+            "enrollment": {
+              "enrollment-method": {
+                "pkcs12": [
+                  null
+                ]
+              },
+              "pkcs12": [
+                null
+              ]
+            },
+            "hash": "sha512",
+            "id": "SLA-TrustPoint",
+            "revocation-check": [
+              "crl"
+            ]
+          },
+          {
+            "enrollment": {
+              "enrollment-method": {
+                "selfsigned": [
+                  null
+                ]
+              },
+              "selfsigned": [
+                null
+              ]
+            },
+            "hash": "sha512",
+            "id": "TP-self-signed-176228621",
+            "revocation-check": [
+              "none"
+            ],
+            "rsakeypair": {
+              "key-label": "TP-self-signed-176228621"
+            },
+            "subject-name": "cn=IOS-Self-Signed-Certificate-176228621"
+          }
+        ]
+      }
+    },
+    "enable": {
+      "password": {
+        "secret": "0027421507545A545C7519",
+        "type": "7"
+      }
+    },
+    "hostname": "TestAutoSW1",
+    "interface": {
+      "GigabitEthernet": [
+        {
+          "Cisco-IOS-XE-ethernet:negotiation": {
+            "auto": true
+          },
+          "Cisco-IOS-XE-ethernet:port-settings": {
+            "auto-negotiation": "enable"
+          },
+          "description": "DO NOT TOUCH",
+          "ip": {
+            "address": {
+              "primary": {
+                "address": "10.10.20.66",
+                "mask": "255.255.255.0"
+              }
+            }
+          },
+          "name": "0/0",
+          "vrf": {
+            "forwarding": "Mgmt-vrf"
+          }
+        },
+        {
+          "ip": {
+            "address": {
+              "primary": {
+                "address": "10.1.12.1",
+                "mask": "255.255.255.252"
+              }
+            }
+          },
+          "name": "1/0/1",
+          "switchport-conf": {
+            "switchport": false
+          }
+        },
+        {
+          "name": "1/0/2",
+          "shutdown": [
+            null
+          ]
+        },
+        {
+          "name": "1/0/3",
+          "shutdown": [
+            null
+          ]
+        },
+        {
+          "name": "1/0/4",
+          "shutdown": [
+            null
+          ]
+        },
+        {
+          "ip": {
+            "Cisco-IOS-XE-ospf:router-ospf": {
+              "ospf": {
+                "priority": 0
+              }
+            },
+            "address": {
+              "primary": {
+                "address": "10.1.1.1",
+                "mask": "255.255.255.0"
+              }
+            }
+          },
+          "ipv6": {
+            "enable": [
+              null
+            ]
+          },
+          "name": "1/0/5",
+          "switchport-conf": {
+            "switchport": false
+          }
+        },
+        {
+          "Cisco-IOS-XE-ospfv3:ospfv3": {
+            "process-id": [
+              {
+                "id": 1,
+                "ipv4": {
+                  "area": [
+                    {
+                      "id": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "ip": {
+            "Cisco-IOS-XE-ospf:router-ospf": {
+              "ospf": {
+                "network": {
+                  "point-to-point": [
+                    null
+                  ]
+                }
+              }
+            },
+            "address": {
+              "primary": {
+                "address": "10.2.2.2",
+                "mask": "255.255.255.0"
+              }
+            }
+          },
+          "ipv6": {
+            "enable": [
+              null
+            ]
+          },
+          "name": "1/0/6",
+          "switchport-conf": {
+            "switchport": false
+          }
+        },
+        {
+          "name": "1/0/7",
+          "shutdown": [
+            null
+          ]
+        },
+        {
+          "name": "1/0/8",
+          "shutdown": [
+            null
+          ]
+        }
+      ],
+      "Loopback": [
+        {
+          "Cisco-IOS-XE-ospfv3:ospfv3": {
+            "process-id": [
+              {
+                "id": 1,
+                "ipv4": {
+                  "area": [
+                    {
+                      "id": 2
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "ip": {
+            "address": {
+              "primary": {
+                "address": "192.168.1.2",
+                "mask": "255.255.255.0"
+              }
+            }
+          },
+          "ipv6": {
+            "enable": [
+              null
+            ]
+          },
+          "name": 0
+        },
+        {
+          "description": "Configurado por RESTCONF",
+          "name": 2336
+        }
+      ],
+      "Tunnel": [
+        {
+          "ip": {
+            "address": {
+              "primary": {
+                "address": "172.16.34.3",
+                "mask": "255.255.255.240"
+              }
+            }
+          },
+          "name": 0
+        }
+      ],
+      "Vlan": [
+        {
+          "name": 1
+        },
+        {
+          "description": "Test Vinci Academy",
+          "name": 10,
+          "shutdown": [
+            null
+          ]
+        }
+      ]
+    },
+    "ip": {
+      "Cisco-IOS-XE-http:http": {
+        "authentication": {
+          "aaa": {
+            "login-authentication": "default"
+          }
+        },
+        "secure-server": true,
+        "server": true
+      },
+      "default-gateway": "10.10.20.254",
+      "domain": {
+        "lookup": false,
+        "name": "lab.devnetsandbox.local",
+        "name-container": {
+          "name-no-vrf": "lab.devnetsandbox.local"
+        }
+      },
+      "forward-protocol": {
+        "protocol": "nd"
+      },
+      "forward-protocol-v2": {
+        "nd": true
+      },
+      "prefix-lists": {
+        "prefixes": [
+          {
+            "action": "deny",
+            "ip": "192.168.1.4/32",
+            "name": "Filter-BR",
+            "no": 5
+          },
+          {
+            "action": "permit",
+            "ip": "0.0.0.0/0",
+            "le": 32,
+            "name": "Filter-BR",
+            "no": 10
+          }
+        ]
+      },
+      "route": {
+        "vrf": [
+          {
+            "ip-route-interface-forwarding-list": [
+              {
+                "fwd-list": [
+                  {
+                    "fwd": "10.10.20.254"
+                  }
+                ],
+                "mask": "0.0.0.0",
+                "prefix": "0.0.0.0"
+              }
+            ],
+            "name": "Mgmt-vrf"
+          }
+        ]
+      },
+      "routing-conf": {
+        "routing": true
+      },
+      "ssh": {
+        "bulk-mode": {
+          "window-size": 131072
+        },
+        "version": 2
+      },
+      "tcp": {
+        "ack-tuning": {},
+        "mss": 1280,
+        "window-size": 212000
+      }
+    },
+    "ipv6": {
+      "unicast-routing": [
+        null
+      ]
+    },
+    "line": {
+      "console": [
+        {
+          "first": "0",
+          "stopbits": "1"
+        }
+      ],
+      "vty": [
+        {
+          "first": 0,
+          "last": 4,
+          "transport": {
+            "input": {
+              "ssh": true
+            }
+          }
+        },
+        {
+          "first": 5,
+          "last": 15,
+          "transport": {
+            "input": {
+              "ssh": true
+            }
+          }
+        }
+      ]
+    },
+    "login": {
+      "on-success": {
+        "log": {}
+      }
+    },
+    "memory": {
+      "free": {
+        "low-watermark": {
+          "processor": 74467
+        }
+      }
+    },
+    "ntp": {
+      "Cisco-IOS-XE-ntp:server": {
+        "server-list": [
+          {
+            "burst": false,
+            "iburst": false,
+            "ip-address": "10.17.251.250"
+          }
+        ]
+      }
+    },
+    "policy": {
+      "Cisco-IOS-XE-policy:class-map": [
+        {
+          "name": "non-client-nrt-class",
+          "prematch": "match-any"
+        },
+        {
+          "description": "EWLC control, EWLC data, Inter FED",
+          "name": "system-cpp-default",
+          "prematch": "match-any"
+        },
+        {
+          "description": "ICMP redirect, ICMP_GEN and BROADCAST",
+          "name": "system-cpp-police-data",
+          "prematch": "match-any"
+        },
+        {
+          "description": "DHCP snooping",
+          "name": "system-cpp-police-dhcp-snooping",
+          "prematch": "match-any"
+        },
+        {
+          "description": "DOT1X Auth",
+          "name": "system-cpp-police-dot1x-auth",
+          "prematch": "match-any"
+        },
+        {
+          "description": "Forus Address resolution and Forus traffic",
+          "name": "system-cpp-police-forus",
+          "prematch": "match-any"
+        },
+        {
+          "description": "L2 control",
+          "name": "system-cpp-police-l2-control",
+          "prematch": "match-any"
+        },
+        {
+          "description": "L2 LVX control packets",
+          "name": "system-cpp-police-l2lvx-control",
+          "prematch": "match-any"
+        },
+        {
+          "description": "Transit Traffic and MCAST Data",
+          "name": "system-cpp-police-multicast",
+          "prematch": "match-any"
+        },
+        {
+          "description": "MCAST END STATION",
+          "name": "system-cpp-police-multicast-end-station",
+          "prematch": "match-any"
+        },
+        {
+          "description": "Protocol snooping",
+          "name": "system-cpp-police-protocol-snooping",
+          "prematch": "match-any"
+        },
+        {
+          "description": "Punt Webauth",
+          "name": "system-cpp-police-punt-webauth",
+          "prematch": "match-any"
+        },
+        {
+          "description": "Routing control and Low Latency",
+          "name": "system-cpp-police-routing-control",
+          "prematch": "match-any"
+        },
+        {
+          "description": "Stackwise Virtual",
+          "name": "system-cpp-police-stackwise-virt-control",
+          "prematch": "match-any"
+        },
+        {
+          "description": "Sw forwarding, L2 LVX data, LOGGING",
+          "name": "system-cpp-police-sw-forward",
+          "prematch": "match-any"
+        },
+        {
+          "description": "Learning cache ovfl, High Rate App, Exception, EGR Exception, NFL SAMPLED DATA, RPF Failed",
+          "name": "system-cpp-police-sys-data",
+          "prematch": "match-any"
+        },
+        {
+          "description": "System Critical and Gold Pkt",
+          "name": "system-cpp-police-system-critical",
+          "prematch": "match-any"
+        },
+        {
+          "description": "Topology control",
+          "name": "system-cpp-police-topology-control",
+          "prematch": "match-any"
+        }
+      ],
+      "Cisco-IOS-XE-policy:policy-map": [
+        {
+          "name": "system-cpp-policy"
+        }
+      ]
+    },
+    "redundancy": {
+      "mode": "sso"
+    },
+    "router": {
+      "Cisco-IOS-XE-eigrp:router-eigrp": {
+        "eigrp": {
+          "named-mode": [
+            {
+              "address-family": {
+                "ipv4": {
+                  "af-ipv4": [
+                    {
+                      "af-interface": [
+                        {
+                          "interface": "default"
+                        }
+                      ],
+                      "autonomous-system": 10,
+                      "eigrp": {
+                        "stub": {
+                          "advertise": {
+                            "connected": [
+                              null
+                            ],
+                            "summary": [
+                              null
+                            ]
+                          }
+                        }
+                      },
+                      "topology": {
+                        "topo-base": [
+                          {
+                            "topology-base": "base"
+                          }
+                        ]
+                      },
+                      "unicast": "unicast"
+                    }
+                  ]
+                }
+              },
+              "name": "EIGRP_1"
+            }
+          ]
+        }
+      },
+      "Cisco-IOS-XE-ospf:router-ospf": {
+        "ospf": {
+          "process-id": [
+            {
+              "area": [
+                {
+                  "area-id": 1,
+                  "filter-list": [
+                    {
+                      "in-out": "in",
+                      "prefix": "Filter-BR"
+                    }
+                  ]
+                }
+              ],
+              "id": 2,
+              "network": [
+                {
+                  "area": 0,
+                  "ip": "10.1.1.0",
+                  "wildcard": "0.0.0.255"
+                }
+              ]
+            }
+          ],
+          "process-id-vrf": [
+            {
+              "bfd": {
+                "all-interfaces": {}
+              },
+              "id": 1,
+              "neighbor": [
+                {
+                  "ip": "1.1.1.1"
+                },
+                {
+                  "ip": "2.2.2.2"
+                },
+                {
+                  "ip": "3.3.3.3"
+                },
+                {
+                  "ip": "5.5.5.5"
+                }
+              ],
+              "network": [
+                {
+                  "area": 0,
+                  "ip": "10.1.12.0",
+                  "wildcard": "0.0.0.3"
+                }
+              ],
+              "redistribute": {
+                "connected": {}
+              },
+              "vrf": "Mgmt-vrf"
+            }
+          ]
+        }
+      },
+      "Cisco-IOS-XE-ospfv3:ospfv3": [
+        {
+          "address-family": {
+            "ipv4": {
+              "unicast": {}
+            }
+          },
+          "id": 1
+        }
+      ]
+    },
+    "service": {
+      "internal": [
+        null
+      ],
+      "password-encryption": [
+        null
+      ],
+      "timestamps": {
+        "debug-config": {
+          "datetime": {
+            "msec": [
+              null
+            ]
+          }
+        },
+        "log-config": {
+          "datetime": {
+            "msec": [
+              null
+            ]
+          }
+        }
+      }
+    },
+    "spanning-tree": {
+      "Cisco-IOS-XE-spanning-tree:extend": {
+        "system-id": [
+          null
+        ]
+      },
+      "Cisco-IOS-XE-spanning-tree:mode": "rapid-pvst"
+    },
+    "tacacs": {
+      "Cisco-IOS-XE-aaa:server": [
+        {
+          "address": {
+            "ipv4": "10.17.248.43"
+          },
+          "key": {
+            "encryption": "7",
+            "key": "030D480E050E351445"
+          },
+          "name": "sandboxtacacs"
+        }
+      ]
+    },
+    "tacacs-server": {
+      "Cisco-IOS-XE-aaa:host": [
+        {
+          "name": "sandboxtacacs"
+        }
+      ]
+    },
+    "username": [
+      {
+        "name": "admin",
+        "password": {
+          "encryption": "7",
+          "password": "0528571C22431F5B4A5142"
+        },
+        "privilege": 15
+      }
+    ],
+    "version": "17.15",
+    "vlan": {
+      "Cisco-IOS-XE-vlan:vlan-list": [
+        {
+          "id": 1
+        },
+        {
+          "id": 10
+        }
+      ]
+    },
+    "vrf": {
+      "definition": [
+        {
+          "address-family": {
+            "ipv4": {},
+            "ipv6": {}
+          },
+          "name": "Mgmt-vrf"
+        }
+      ]
+    },
+    "vtp": {
+      "Cisco-IOS-XE-vtp:mode": {
+        "server": {}
+      }
+    }
+  }
+}
